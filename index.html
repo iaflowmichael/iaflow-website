@@ -68,21 +68,20 @@
             margin-bottom: 15px;
         }
 
-        /* --- Header & Logo (NE PAS TOUCHER) --- */
+        /* --- Header & Logo --- */
         .header { 
             text-align: center; 
             padding: 60px 20px 40px;
             background: linear-gradient(135deg, rgba(159, 122, 234, 0.1), rgba(255, 77, 109, 0.1));
         }
-        .header .logo { 
-            width: 60px; 
-            height: 60px; 
+        .header .logo-img { 
+            width: 80px; /* Taille légèrement augmentée pour le PNG */
+            height: auto; 
             margin-bottom: 20px; 
             transition: transform 0.3s ease-in-out;
             cursor: pointer;
         }
-        .header .logo:hover { transform: rotate(15deg) scale(1.1); }
-        .header .logo path { fill: var(--logo-color); }
+        .header .logo-img:hover { transform: scale(1.1); }
         .header p { 
             font-size: clamp(1.1rem, 3vw, 1.3rem); 
             color: #b0b0b0; 
@@ -91,7 +90,7 @@
             line-height: 1.7;
         }
 
-        /* --- Carrousel (NE PAS TOUCHER) --- */
+        /* --- Carrousel --- */
         .carousel-wrapper { 
             position: relative; 
             margin: 60px 0;
@@ -164,7 +163,7 @@
             margin: 0;
         }
 
-        /* --- Navigation du Carrousel (NE PAS TOUCHER) --- */
+        /* --- Navigation du Carrousel --- */
         .carousel-nav { 
             display: flex; 
             justify-content: center; 
@@ -212,7 +211,7 @@
             transform: scale(1.1);
         }
 
-        /* --- Section Truth-Telling (NOUVELLE SECTION) --- */
+        /* --- Section Truth-Telling --- */
         .truth-telling-section {
             padding: 80px 20px;
             text-align: center;
@@ -235,12 +234,18 @@
             color: #e0e0e0;
             text-align: left;
         }
+        .truth-telling-section .founder-photo-wrapper {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
         .truth-telling-section .founder-photo {
             width: 150px;
             height: 150px;
             border-radius: 50%;
             object-fit: cover;
-            margin-top: 40px;
             border: 4px solid var(--accent-dark);
             box-shadow: 0 0 0 8px rgba(159, 122, 234, 0.3);
         }
@@ -248,16 +253,18 @@
             font-family: var(--font-title);
             font-size: 1.5rem;
             color: var(--accent-dark);
-            margin-top: 15px;
             display: block;
         }
 
-        /* --- Section Formulaire (NE PAS TOUCHER) --- */
+        /* --- Section Formulaire (Workflow Design) --- */
         .form-section { 
             text-align: center; 
             padding: 80px 20px;
             background: linear-gradient(135deg, rgba(159, 122, 234, 0.05), rgba(255, 77, 109, 0.05));
             margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
         }
         .form-section h2 {
             background: var(--gradient);
@@ -273,23 +280,66 @@
             color: #b0b0b0;
             line-height: 1.7;
         }
-        .form-container { 
-            max-width: 650px; 
-            margin: 0 auto; 
-            background: var(--card-dark); 
-            padding: 30px; 
+        .workflow-container {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: var(--card-dark);
             border-radius: 20px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             border: 1px solid #333;
         }
-        .form-container iframe { 
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .workflow-step:last-of-type { margin-bottom: 0; }
+        .workflow-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background: var(--accent-dark);
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            box-shadow: 0 0 0 5px rgba(159, 122, 234, 0.3);
+        }
+        .workflow-text {
+            text-align: left;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+        .workflow-line {
+            position: absolute;
+            left: 59px; /* (workflow-icon width / 2) + margin-right */
+            top: 70px;
+            bottom: 70px;
+            width: 2px;
+            background: var(--gradient);
+            z-index: 0;
+        }
+        .workflow-form-embed {
+            margin-top: 40px;
+            border-top: 1px dashed #444;
+            padding-top: 30px;
+        }
+        .workflow-form-embed iframe { 
             width: 100%; 
             min-height: 550px; 
             border-radius: 12px;
             border: none;
         }
 
-        /* --- Footer (NE PAS TOUCHER) --- */
+        /* --- Footer --- */
         .footer { 
             text-align: center; 
             padding: 50px 20px; 
@@ -331,7 +381,7 @@
             margin: 0;
         }
 
-        /* --- Animations et Micro-interactions (NE PAS TOUCHER) --- */
+        /* --- Animations et Micro-interactions --- */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -351,7 +401,7 @@
         .tool-card:nth-child(2) { animation-delay: 0.2s; }
         .tool-card:nth-child(3) { animation-delay: 0.3s; }
 
-        /* --- Responsive Design (NE PAS TOUCHER) --- */
+        /* --- Responsive Design --- */
         @media (max-width: 768px) {
             .container { padding: 0 15px; }
             .header { padding: 40px 15px 30px; }
@@ -360,6 +410,10 @@
             .social-icons { gap: 20px; }
             .carousel-nav { gap: 15px; }
             .carousel-nav button { width: 45px; height: 45px; font-size: 20px; }
+            .workflow-step { flex-direction: column; text-align: center; margin-bottom: 40px; }
+            .workflow-icon { margin-right: 0; margin-bottom: 15px; }
+            .workflow-text { text-align: center; }
+            .workflow-line { display: none; /* La ligne verticale est moins pertinente en colonne */ }
         }
     </style>
 </head>
@@ -368,9 +422,14 @@
     <div class="container">
         <header class="header">
             <a href="#" title="IAflow Logo">
-                <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M13.24 2.83198C12.5533 1.80198 11.0467 1.80198 10.36 2.83198L4.48002 11.832C3.72802 12.952 4.54802 14.5 5.88002 14.5H10V21C10 22.1046 10.8954 23 12 23C13.1046 23 14 22.1046 14 21V14.5H18.12C19.452 14.5 20.272 12.952 19.52 11.832L13.24 2.83198Z"/>
-                </svg>
+                <!-- =================================================================== -->
+                <!-- ======================= ZONE MODIFIABLE (LOGO) ======================= -->
+                <!-- REMPLACEZ L'URL CI-DESSOUS PAR LE LIEN DIRECT DE VOTRE LOGO PNG/JPG -->
+                <!-- =================================================================== -->
+                <img src="https://i.ibb.co/gL2C1zZ/logo-iaflow.png" alt="IAflow Logo" class="logo-img">
+                <!-- =================================================================== -->
+                <!-- ===================== FIN DE LA ZONE MODIFIABLE (LOGO) ===================== -->
+                <!-- =================================================================== -->
             </a>
             
             <!-- =================================================================== -->
@@ -452,9 +511,17 @@
                 <h2>J'ai refusé d'être un robot. J'ai choisi d'être libre.</h2>
                 <div class="content">
                     <p>Avant IAflow, ma vie était une routine parfaite. Métro, boulot, dodo. Chaque jour, mon temps m'était volé en échange d'une fausse sécurité. J'étais devenu un exécutant dans ma propre vie. Le déclic a été brutal : le temps est la seule chose que l'on ne peut pas racheter. J'ai vu autour de moi, et même dans des principes millénaires, une vérité simple : l'humain n'est pas fait pour être une machine. Pourtant, c'est ce que le monde moderne exige de nous. C'est ce que l'entrepreneuriat exige souvent de vous. Vous lancez votre entreprise pour la liberté, mais vous vous retrouvez piégé, à faire le "sale boulot" : les tâches répétitives qui tuent votre créativité et volent le temps que vous devriez passer avec vos proches, ou simplement à vivre. J'ai donc fait un choix. J'ai décidé de maîtriser les "robots" pour qu'ils travaillent pour nous. L'IA n'est pas juste une technologie pour moi, c'est l'arme de notre libération. La mission d'IAflow est née de cette bataille : vous rendre le contrôle de votre temps. Pour que vous puissiez enfin être le maître de votre entreprise, et pas seulement son premier esclave.</p>
-                    <!-- Photo du fondateur - REMPLACER PAR VOTRE PROPRE PHOTO -->
-                    <img src="https://via.placeholder.com/150" alt="Photo du fondateur" class="founder-photo">
-                    <span class="founder-signature">Michael, Fondateur d'IAflow</span>
+                    <!-- =================================================================== -->
+                    <!-- ZONE MODIFIABLE (PHOTO DU FONDATEUR) -->
+                    <!-- REMPLACEZ L'URL CI-DESSOUS PAR LE LIEN DIRECT DE VOTRE PROPRE PHOTO -->
+                    <!-- =================================================================== -->
+                    <div class="founder-photo-wrapper">
+                        <img src="https://via.placeholder.com/150/FF4D6D/FFFFFF?text=Votre+Photo" alt="Photo du fondateur" class="founder-photo">
+                        <span class="founder-signature">Michael, Fondateur d'IAflow</span>
+                    </div>
+                    <!-- =================================================================== -->
+                    <!-- FIN DE LA ZONE MODIFIABLE (PHOTO DU FONDATEUR) -->
+                    <!-- =================================================================== -->
                 </div>
             </section>
             <!-- =================================================================== -->
@@ -472,9 +539,24 @@
                 <!-- ===================== FIN DE LA ZONE MODIFIABLE 4 ===================== -->
                 <!-- =================================================================== -->
 
-                <div class="form-container">
-                    <!-- Le code de ton formulaire Tally est ici. Il est parfait. -->
-                    <iframe data-tally-src="https://tally.so/embed/wkMb5o?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" frameborder="0" marginheight="0" marginwidth="0" title="🚀 Construisons votre profil IAflow"></iframe>
+                <div class="workflow-container">
+                    <div class="workflow-line"></div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">1</div>
+                        <div class="workflow-text">**Découvrez les 7 outils :** Parcourez notre sélection exclusive et comprenez leur impact réel.</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">2</div>
+                        <div class="workflow-text">**Remplissez le formulaire :** Partagez vos objectifs pour une expérience personnalisée.</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">3</div>
+                        <div class="workflow-text">**Accédez à la Communauté :** Intégrez notre réseau d'entrepreneurs IAflow sur WhatsApp.</div>
+                    </div>
+                    <div class="workflow-form-embed">
+                        <!-- Le code de ton formulaire Tally est ici. Il est parfait. -->
+                        <iframe data-tally-src="https://tally.so/embed/wkMb5o?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" frameborder="0" marginheight="0" marginwidth="0" title="🚀 Construisons votre profil IAflow"></iframe>
+                    </div>
                 </div>
             </section>
         </main>
@@ -502,7 +584,7 @@
     </div>
 
     <script>
-        // --- Script du Carrousel (NE PAS TOUCHER) ---
+        // --- Script du Carrousel ---
         document.addEventListener("DOMContentLoaded", function () {
             const carousel = document.querySelector(".carousel");
             if (!carousel) return;
@@ -591,7 +673,7 @@
             };
         }
 
-        // --- Script pour le widget Tally (NE PAS TOUCHER) ---
+        // --- Script pour le widget Tally ---
         (function(){
             var d=document,w="https://tally.so/widgets/embed.js",v=function(){
                 "undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){
@@ -605,7 +687,7 @@
             }
         })();
 
-        // --- Optimisations de Performance (NE PAS TOUCHER) ---
+        // --- Optimisations de Performance ---
         // Lazy loading pour les images
         if ("IntersectionObserver" in window) {
             const imageObserver = new IntersectionObserver((entries, observer) => {
