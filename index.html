@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- =================================================================== -->
+    <!-- ======================= ZONE MODIFIABLE 1 ======================= -->
+    <!-- =================================================================== -->
+    <title>IAflow - Le Guide des 7 Outils IA</title>
+    <meta name="description" content="Le guide exclusif des 7 outils IA qui font vraiment gagner du temps aux entrepreneurs.">
+    <!-- =================================================================== -->
+    <!-- ===================== FIN DE LA ZONE MODIFIABLE 1 ===================== -->
+    <!-- =================================================================== -->
+
+    <style>
+        /* --- Importation des Polices --- */
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap");
+        @font-face {
+            font-family: "Bobby Jones";
+            src: url("https://db.onlinewebfonts.com/t/b2355989f4993640a91074a9542a7924.woff2") format("woff2");
+            font-display: swap;
+        }
+
+        /* --- Variables de Branding (NE PAS TOUCHER) --- */
+        :root {
+            --font-title: "Bobby Jones", sans-serif;
+            --font-body: "Poppins", sans-serif;
+            
+            /* Thème Sombre */
+            --bg-dark: #1A1A1A;
+            --text-dark: #FFFFFF;
+            --card-dark: #252525;
+            --accent-dark: #9F7AEA;
+
+            /* Couleurs Universelles */
+            --logo-color: #FF4D6D; /* Couleur du logo, comme spécifié */
+            --gradient: linear-gradient(90deg, #9F7AEA, #FF4D6D); /* Dégradé Violet Lavande vers Rouge Rosé Doux */
+            --cta-color: #9EFFA1;
+        }
+
+        /* --- Styles de Base (NE PAS TOUCHER) --- */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-family: var(--font-title); margin: 0; }
+        h1 { 
+            font-size: clamp(2.5rem, 8vw, 4rem); 
+            background: var(--gradient); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            color: transparent;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+        h2 { 
+            font-size: clamp(1.8rem, 6vw, 2.5rem); 
+            color: var(--accent-dark);
+            margin-bottom: 15px;
+        }
+
+        /* --- Header & Logo (NE PAS TOUCHER) --- */
+        .header { 
+            text-align: center; 
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, rgba(159, 122, 234, 0.1), rgba(255, 77, 109, 0.1));
+        }
+        .header .logo { 
+            width: 60px; 
+            height: 60px; 
+            margin-bottom: 20px; 
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .header .logo:hover { transform: rotate(15deg) scale(1.1); }
+        .header .logo path { fill: var(--logo-color); }
+        .header p { 
+            font-size: clamp(1.1rem, 3vw, 1.3rem); 
+            color: #b0b0b0; 
+            max-width: 600px; 
+            margin: 10px auto 0;
+            line-height: 1.7;
+        }
+
+        /* --- Carrousel (NE PAS TOUCHER) --- */
+        .carousel-wrapper { 
+            position: relative; 
+            margin: 60px 0;
+        }
+        .carousel { 
+            display: flex; 
+            overflow-x: auto; 
+            scroll-snap-type: x mandatory; 
+            -webkit-overflow-scrolling: touch; 
+            scrollbar-width: none; 
+            padding-bottom: 20px;
+            gap: 20px;
+        }
+        .carousel::-webkit-scrollbar { display: none; }
+        .tool-card {
+            flex: 0 0 90%;
+            scroll-snap-align: center;
+            background: linear-gradient(145deg, var(--card-dark), #2a2a2a);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) { 
+            .tool-card { flex-basis: 45%; }
+        }
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .tool-card:hover::before { opacity: 1; }
+        .tool-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 40px rgba(159, 122, 234, 0.2);
+        }
+        .tool-card img { 
+            max-width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .tool-card:hover img {
+            transform: scale(1.05);
+        }
+        .tool-card h3 { 
+            font-size: clamp(1.3rem, 4vw, 1.8rem); 
+            margin: 0 0 15px 0; 
+            color: var(--accent-dark); /* Utilisation de la couleur accent pour les titres des cartes */
+            font-weight: 700;
+        }
+        .tool-card p { 
+            font-size: 1rem; 
+            line-height: 1.7; 
+            color: #c0c0c0;
+            margin: 0;
+        }
+
+        /* --- Navigation du Carrousel (NE PAS TOUCHER) --- */
+        .carousel-nav { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin-top: 30px;
+            gap: 20px;
+        }
+        .carousel-nav button { 
+            background: var(--card-dark); 
+            color: white; 
+            border: 2px solid #444; 
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px; 
+            cursor: pointer; 
+            font-size: 24px; 
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-nav button:hover { 
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            transform: scale(1.1);
+        }
+        .carousel-dots { 
+            display: flex; 
+            gap: 12px;
+        }
+        .carousel-dots .dot { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            background-color: #444; 
+            transition: all 0.3s ease; 
+            cursor: pointer;
+        }
+        .carousel-dots .dot.active { 
+            background: var(--gradient);
+            transform: scale(1.3);
+        }
+        .carousel-dots .dot:hover {
+            background-color: var(--accent-dark);
+            transform: scale(1.1);
+        }
+
+        /* --- Section Truth-Telling (NOUVELLE SECTION) --- */
+        .truth-telling-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 77, 109, 0.05), rgba(159, 122, 234, 0.05)); /* Dégradé inversé pour le fond */
+            margin-top: 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .truth-telling-section h2 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--logo-color); /* Utilisation de la couleur du logo pour le titre */
+            margin-bottom: 30px;
+        }
+        .truth-telling-section .content {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-align: left;
+        }
+        .truth-telling-section .founder-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 40px;
+            border: 4px solid var(--accent-dark);
+            box-shadow: 0 0 0 8px rgba(159, 122, 234, 0.3);
+        }
+        .truth-telling-section .founder-signature {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--accent-dark);
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* --- Section Formulaire (NE PAS TOUCHER) --- */
+        .form-section { 
+            text-align: center; 
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(159, 122, 234, 0.05), rgba(255, 77, 109, 0.05));
+            margin-top: 60px;
+        }
+        .form-section h2 {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        .form-section p { 
+            font-size: 1.2rem; 
+            max-width: 600px; 
+            margin: 10px auto 40px; 
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+        .form-container { 
+            max-width: 650px; 
+            margin: 0 auto; 
+            background: var(--card-dark); 
+            padding: 30px; 
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid #333;
+        }
+        .form-container iframe { 
+            width: 100%; 
+            min-height: 550px; 
+            border-radius: 12px;
+            border: none;
+        }
+
+        /* --- Footer (NE PAS TOUCHER) --- */
+        .footer { 
+            text-align: center; 
+            padding: 50px 20px; 
+            border-top: 1px solid #2a2a2a; 
+            margin-top: 60px;
+            background: linear-gradient(135deg, rgba(159, 122, 234, 0.03), rgba(255, 77, 109, 0.03));
+        }
+        .social-icons { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 30px; 
+            margin-bottom: 30px;
+        }
+        .social-icons a { 
+            color: #888; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+            padding: 12px;
+            border-radius: 50%;
+            background: var(--card-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-icons a:hover { 
+            color: var(--accent-dark); 
+            transform: translateY(-3px) scale(1.1);
+            background: #333;
+            box-shadow: 0 8px 20px rgba(159, 122, 234, 0.3);
+        }
+        .social-icons svg { 
+            width: 24px; 
+            height: 24px;
+        }
+        .footer p { 
+            color: #777; 
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* --- Animations et Micro-interactions (NE PAS TOUCHER) --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .tool-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* --- Responsive Design (NE PAS TOUCHER) --- */
+        @media (max-width: 768px) {
+            .container { padding: 0 15px; }
+            .header { padding: 40px 15px 30px; }
+            .form-section { padding: 60px 15px; }
+            .footer { padding: 40px 15px; }
+            .social-icons { gap: 20px; }
+            .carousel-nav { gap: 15px; }
+            .carousel-nav button { width: 45px; height: 45px; font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <a href="#" title="IAflow Logo">
+                <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.24 2.83198C12.5533 1.80198 11.0467 1.80198 10.36 2.83198L4.48002 11.832C3.72802 12.952 4.54802 14.5 5.88002 14.5H10V21C10 22.1046 10.8954 23 12 23C13.1046 23 14 22.1046 14 21V14.5H18.12C19.452 14.5 20.272 12.952 19.52 11.832L13.24 2.83198Z"/>
+                </svg>
+            </a>
+            
+            <!-- =================================================================== -->
+            <!-- ======================= ZONE MODIFIABLE 2 ======================= -->
+            <!-- =================================================================== -->
+            <h1>Le Guide des 7 Outils IA</h1>
+            <p>La sélection d'expert pour les entrepreneurs qui veulent des résultats, pas des gadgets. Découvrez les outils qui fonctionnent vraiment.</p>
+            <!-- =================================================================== -->
+            <!-- ===================== FIN DE LA ZONE MODIFIABLE 2 ===================== -->
+            <!-- =================================================================== -->
+
+        </header>
+
+        <main>
+            <div class="carousel-wrapper">
+                <div class="carousel">
+                    
+                    <!-- =================================================================== -->
+                    <!-- ======================= ZONE MODIFIABLE 3 ======================= -->
+                    <!-- =================================================================== -->
+                    <!-- CARTE 1 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/azcVbsVNUWHBNYpH.jpg" alt="Interface de ChatGPT" loading="lazy">
+                        <h3>1. ChatGPT / GPT-4</h3>
+                        <p>L'assistant IA pour tout écrire : de vos emails à vos stratégies de contenu. Ne partez plus jamais d'une page blanche.</p>
+                    </div>
+                    <!-- CARTE 2 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/ngfIESChvfUxrSEP.png" alt="Interface de Notion AI" loading="lazy">
+                        <h3>2. Notion AI</h3>
+                        <p>Votre second cerveau. Il organise, résume et structure vos projets directement dans votre espace de travail Notion.</p>
+                    </div>
+                    <!-- CARTE 3 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/MLSiZepsfFqkwIVG.png" alt="Workflow d'automatisation Zapier" loading="lazy">
+                        <h3>3. Zapier / Make</h3>
+                        <p>La colle du web. Automatisez vos tâches répétitives en connectant vos applications préférées entre elles, sans écrire une ligne de code.</p>
+                    </div>
+                    <!-- CARTE 4 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/YIoWFCkUbIwUZPOU.jpg" alt="Interface d'écriture de Jasper AI" loading="lazy">
+                        <h3>4. Jasper / Writesonic</h3>
+                        <p>Votre copywriter personnel. Génère des textes marketing percutants pour vos publicités, réseaux sociaux et pages de vente.</p>
+                    </div>
+                    <!-- CARTE 5 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/yGUQRvzYImXSrhtQ.jpg" alt="Exemple d'art généré par MidJourney" loading="lazy">
+                        <h3>5. Runway / MidJourney</h3>
+                        <p>Votre studio de création visuelle. Transformez vos idées en images et vidéos époustouflantes pour illustrer votre marque.</p>
+                    </div>
+                    <!-- CARTE 6 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/AbdJWHClEUEEInWK.png" alt="Interface de correction Grammarly" loading="lazy">
+                        <h3>6. Grammarly / LanguageTool</h3>
+                        <p>L'ange gardien de votre crédibilité. Il corrige vos fautes et améliore le style de vos textes pour un rendu toujours professionnel.</p>
+                    </div>
+                    <!-- CARTE 7 -->
+                    <div class="tool-card">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663164882710/GorPnEJGtcIhDION.png" alt="Fonctionnalités ClickUp AI" loading="lazy">
+                        <h3>7. Trello / ClickUp + IA</h3>
+                        <p>Votre chef de projet augmenté. L'IA vous aide à prioriser, planifier et automatiser la gestion de vos tâches pour une productivité maximale.</p>
+                    </div>
+                    <!-- =================================================================== -->
+                    <!-- ===================== FIN DE LA ZONE MODIFIABLE 3 ===================== -->
+                    <!-- =================================================================== -->
+
+                </div>
+                <div class="carousel-nav">
+                    <button id="prevBtn" title="Précédent" aria-label="Outil précédent">‹</button>
+                    <div class="carousel-dots"></div>
+                    <button id="nextBtn" title="Suivant" aria-label="Outil suivant">›</button>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- ======================= ZONE MODIFIABLE 5 (Truth-Telling) ======================= -->
+            <!-- =================================================================== -->
+            <section class="truth-telling-section">
+                <h2>J'ai refusé d'être un robot. J'ai choisi d'être libre.</h2>
+                <div class="content">
+                    <p>Avant IAflow, ma vie était une routine parfaite. Métro, boulot, dodo. Chaque jour, mon temps m'était volé en échange d'une fausse sécurité. J'étais devenu un exécutant dans ma propre vie. Le déclic a été brutal : le temps est la seule chose que l'on ne peut pas racheter. J'ai vu autour de moi, et même dans des principes millénaires, une vérité simple : l'humain n'est pas fait pour être une machine. Pourtant, c'est ce que le monde moderne exige de nous. C'est ce que l'entrepreneuriat exige souvent de vous. Vous lancez votre entreprise pour la liberté, mais vous vous retrouvez piégé, à faire le "sale boulot" : les tâches répétitives qui tuent votre créativité et volent le temps que vous devriez passer avec vos proches, ou simplement à vivre. J'ai donc fait un choix. J'ai décidé de maîtriser les "robots" pour qu'ils travaillent pour nous. L'IA n'est pas juste une technologie pour moi, c'est l'arme de notre libération. La mission d'IAflow est née de cette bataille : vous rendre le contrôle de votre temps. Pour que vous puissiez enfin être le maître de votre entreprise, et pas seulement son premier esclave.</p>
+                    <!-- Photo du fondateur - REMPLACER PAR VOTRE PROPRE PHOTO -->
+                    <img src="https://via.placeholder.com/150" alt="Photo du fondateur" class="founder-photo">
+                    <span class="founder-signature">Michael, Fondateur d'IAflow</span>
+                </div>
+            </section>
+            <!-- =================================================================== -->
+            <!-- ===================== FIN DE LA ZONE MODIFIABLE 5 ===================== -->
+            <!-- =================================================================== -->
+
+            <section class="form-section" id="join">
+                
+                <!-- =================================================================== -->
+                <!-- ======================= ZONE MODIFIABLE 4 ======================= -->
+                <!-- =================================================================== -->
+                <h2>Ce n'est que le début.</h2>
+                <p>Vous avez les outils, il est temps de maîtriser les stratégies. Rejoignez IAflow pour accéder à des études de cas, des masterclass et un réseau d'entrepreneurs qui utilisent l'IA pour grandir.</p>
+                <!-- =================================================================== -->
+                <!-- ===================== FIN DE LA ZONE MODIFIABLE 4 ===================== -->
+                <!-- =================================================================== -->
+
+                <div class="form-container">
+                    <!-- Le code de ton formulaire Tally est ici. Il est parfait. -->
+                    <iframe data-tally-src="https://tally.so/embed/wkMb5o?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" frameborder="0" marginheight="0" marginwidth="0" title="🚀 Construisons votre profil IAflow"></iframe>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/iaflow-by-michael-49334a377" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Suivez-nous sur LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/share/1QExFRvFbU/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Suivez-nous sur Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10s-10 4.477-10 10c0 5.013 3.694 9.153 8.438 9.878v-6.987h-2.54v-2.891h2.54v-2.205c0-2.508 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.891h-2.33v6.987c4.744-.725 8.438-4.865 8.438-9.878z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/iaflowbymichael?igsh=N2YzZ2pka240YmFx" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Suivez-nous sur Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.012-3.584.07-4.85c.148-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.644-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                </a>
+                <a href="https://wa.me/22564913103" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Contactez-nous sur WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.487 5.235 3.487 8.413.003 6.557-5.338 11.892-11.894 11.892-1.99 0-3.903-.52-5.586-1.456l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 4.315 1.731 6.086l.107.192-.533 1.955 1.976-.518.189.111z"/></svg>
+                </a>
+                <a href="mailto:iaflow.michael@gmail.com" target="_blank" rel="noopener noreferrer" title="Email" aria-label="Envoyez-nous un email">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+                </a>
+            </div>
+            <p>© 2025 IAflow. Tous droits réservés.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Script du Carrousel (NE PAS TOUCHER) ---
+        document.addEventListener("DOMContentLoaded", function () {
+            const carousel = document.querySelector(".carousel");
+            if (!carousel) return;
+            
+            const prevBtn = document.getElementById("prevBtn");
+            const nextBtn = document.getElementById("nextBtn");
+            const dotsContainer = document.querySelector(".carousel-dots");
+            const slides = Array.from(carousel.children);
+            
+            if (slides.length === 0) return;
+
+            let slideWidth = slides[0].offsetWidth + 20; // 20px pour le gap
+            let dots = [];
+            let currentIndex = 0;
+
+            // Créer les points de navigation
+            slides.forEach((_, i) => {
+                const dot = document.createElement("div");
+                dot.classList.add("dot");
+                if (i === 0) dot.classList.add("active");
+                dot.addEventListener("click", () => {
+                    goToSlide(i);
+                });
+                dotsContainer.appendChild(dot);
+                dots.push(dot);
+            });
+
+            const updateCarouselState = () => {
+                const scrollLeft = carousel.scrollLeft;
+                currentIndex = Math.round(scrollLeft / slideWidth);
+                currentIndex = Math.max(0, Math.min(currentIndex, slides.length - 1));
+                
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle("active", i === currentIndex);
+                });
+            };
+
+            const goToSlide = (index) => {
+                currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+                carousel.scrollTo({ 
+                    left: currentIndex * slideWidth, 
+                    behavior: "smooth" 
+                });
+            };
+
+            prevBtn.addEventListener("click", () => {
+                goToSlide(currentIndex - 1);
+            });
+
+            nextBtn.addEventListener("click", () => {
+                goToSlide(currentIndex + 1);
+            });
+
+            carousel.addEventListener("scroll", debounce(updateCarouselState, 100));
+            
+            // Recalculer la largeur des slides lors du redimensionnement
+            window.addEventListener("resize", debounce(() => {
+                slideWidth = slides[0].offsetWidth + 20;
+                updateCarouselState();
+            }, 200));
+
+            // Navigation au clavier
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    goToSlide(currentIndex - 1);
+                } else if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    goToSlide(currentIndex + 1);
+                }
+            });
+
+            updateCarouselState();
+        });
+
+        // Fonction utilitaire pour le debouncing
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // --- Script pour le widget Tally (NE PAS TOUCHER) ---
+        (function(){
+            var d=document,w="https://tally.so/widgets/embed.js",v=function(){
+                "undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){
+                    e.src=e.dataset.tallySrc
+                }))
+            };
+            if("undefined"!=typeof Tally)v();
+            else if(d.querySelector("script[src=\""+w+"\"]")==null){
+                var s=d.createElement("script");
+                s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);
+            }
+        })();
+
+        // --- Optimisations de Performance (NE PAS TOUCHER) ---
+        // Lazy loading pour les images
+        if ("IntersectionObserver" in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove("lazy");
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll("img[loading=\"lazy\"]").forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Préchargement des polices
+        const fontPreload = document.createElement("link");
+        fontPreload.rel = "preload";
+        fontPreload.href = "https://db.onlinewebfonts.com/t/b2355989f4993640a91074a9542a7924.woff2";
+        fontPreload.as = "font";
+        fontPreload.type = "font/woff2";
+        fontPreload.crossOrigin = "anonymous";
+        document.head.appendChild(fontPreload);
+    </script>
+</body>
+</html>
